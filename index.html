@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🚀 Commander Ammad's Neon Browser</title>
+  <style>
+    /* === Base Styles === */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', cursive;
+      background: radial-gradient(circle at top left, #0ff, #000);
+      color: #fff;
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 80px;
+      text-shadow: 0 0 15px cyan, 0 0 30px blue;
+      letter-spacing: 3px;
+      animation: glowText 3s infinite alternate;
+    }
+
+    @keyframes glowText {
+      from { text-shadow: 0 0 10px #0ff; }
+      to { text-shadow: 0 0 25px #0ff, 0 0 50px #0ff; }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 20px;
+      border-radius: 12px;
+      background: #00f0ff;
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+      box-shadow: 0 0 10px #0ff, 0 0 30px #0ff;
+    }
+
+    .btn:hover {
+      background: #0ff;
+      transform: scale(1.1);
+    }
+
+    .search-box {
+      margin-top: 30px;
+    }
+
+    input[type="text"] {
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      width: 50%;
+      max-width: 500px;
+      outline: none;
+    }
+
+    form {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      margin-top: 50px;
+      text-shadow: 0 0 10px magenta;
+    }
+
+    .themes {
+      margin-top: 30px;
+    }
+
+    .theme-btn {
+      padding: 8px 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      background: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔥 Welcome to Ammad's Neon Browser 🔥</h1>
+
+  <!-- Google Search -->
+  <form action="https://www.google.com/search" method="GET" class="search-box">
+    <input type="text" name="q" placeholder="Search Google like a legend...">
+  </form>
+
+  <h2>🚀 Tools & Games</h2>
+  <a href="https://drive.google.com" class="btn" target="_blank">Google Drive</a>
+  <a href="https://www.roblox.com" class="btn" target="_blank">Roblox</a>
+  <a href="https://aternos.org" class="btn" target="_blank">Aternos</a>
+  <a href="https://www.youtube.com" class="btn" target="_blank">YouTube</a>
+  <a href="https://mail.google.com" class="btn" target="_blank">Gmail</a>
+  <a href="#" class="btn">Snake Game</a>
+  <a href="#" class="btn">Tic Tac Toe</a>
+
+  <h2>🎨 Change Theme</h2>
+  <div class="themes">
+    <button class="theme-btn" onclick="setTheme('#ff00ff', '#000')">Electric Magenta</button>
+    <button class="theme-btn" onclick="setTheme('#00ffea', '#111')">Cyber Aqua</button>
+    <button class="theme-btn" onclick="setTheme('#ffff00', '#222')">Neon Yellow</button>
+    <button class="theme-btn" onclick="setTheme('#39ff14', '#000')">Laser Green</button>
+    <button class="theme-btn" onclick="setTheme('#ff1493', '#1a1a1a')">Hot Pink Shock</button>
+  </div>
+
+  <script>
+    function setTheme(color, bg) {
+      document.body.style.background = bg;
+      document.body.style.color = color;
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.style.background = color;
+        btn.style.color = bg;
+        btn.style.boxShadow = `0 0 10px ${color}, 0 0 30px ${color}`;
+      });
+      document.querySelector('h1').style.textShadow = `0 0 20px ${color}, 0 0 40px ${color}`;
+      document.querySelector('h2').style.textShadow = `0 0 15px ${color}`;
+    }
+  </script>
+
+</body>
+</html>
